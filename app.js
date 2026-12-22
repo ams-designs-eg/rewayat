@@ -162,8 +162,8 @@
         (novel.y ? '<li><span>سنة النشر</span><b>' + AR(novel.y) + '</b></li>' : '') +
         '<li><span>الحالة</span><b>' + b0.txt + '</b></li>' +
         (novel.lic ? '<li><span>الترخيص</span><b>' + esc(novel.lic) + '</b></li>' : '') +
+        (novel.full ? '<li><span>المصدر</span><b>' + esc(novel.src || 'ويكي مصدر') + '</b></li>' : '') +
       '</ul>' +
-      (novel.full ? '<p class="src-line">المصدر: <a href="' + esc(novel.srcUrl || '#') + '" target="_blank" rel="noopener">' + esc(novel.src || 'ويكي مصدر') + '</a></p>' : '') +
       '</div>');
 
     var isFull = hasText;
