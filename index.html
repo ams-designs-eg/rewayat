@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0b12">
+<title>مكتبة الروايات · اقرأ كأنك تحمل الكتاب</title>
+<meta name="description" content="مكتبة عربية للروايات: أغلفة حقيقية، تصنيفات، بحث، وكل رواية تُقرأ صفحة صفحة كأنها كتاب بين يديك.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23110f18'/%3E%3Cpath d='M8 9h7a3 3 0 013 3v11a2.5 2.5 0 00-2.5-2.5H8z' fill='%23f0b862'/%3E%3Cpath d='M24 9h-7a3 3 0 00-3 3v11a2.5 2.5 0 012.5-2.5H24z' fill='%23e7dccb'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="library">
+
+<div class="bg-fx" aria-hidden="true">
+  <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span>
+  <span class="grain"></span>
+</div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path d="M7 8h8a3 3 0 013 3v13a2.6 2.6 0 00-2.6-2.6H7z"/><path d="M25 8h-8a3 3 0 00-3 3v13a2.6 2.6 0 012.6-2.6H25z"/></svg>
+    </span>
+    <span class="brand-text">مكتبة <b>الروايات</b></span>
+  </a>
+  <div class="top-search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <input id="search" type="search" placeholder="ابحث عن رواية أو كاتب…" autocomplete="off" aria-label="بحث">
+  </div>
+  <nav class="top-nav">
+    <a href="#shelf">الرف</a>
+    <a href="#library">المكتبة</a>
+    <a href="novel.html?n=azazeel">اقرأ الآن</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="shelf">
+    <div class="hero-copy">
+      <p class="eyebrow">مكتبة عربية · ٥٤ رواية</p>
+      <h1>كل رواية <span class="hl">بين يديك</span><br>تُقلب كما تُقلب الكتب</h1>
+      <p class="lede">روايات حقيقية بأغلفتها الأصلية، بتصنيفاتها وبحث سريع. افتح أي رواية، وسيظهر الكتاب أمامك: تفتحه، وتقلب صفحاته، وتقرأ صفحة صفحة.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#library">تصفح المكتبة</a>
+        <a class="btn btn-ghost" href="novel.html?n=azazeel">جرّب القارئ</a>
+      </div>
+      <div class="hero-stats">
+        <div><b id="stat-n">٥٤</b><span>رواية</span></div>
+        <div><b id="stat-g">١٠</b><span>تصنيف</span></div>
+        <div><b>3D</b><span>كتاب تفاعلي</span></div>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <div class="stage-3d" id="stage">
+        <div class="carousel" id="carousel"></div>
+        <div class="stage-floor" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="library" id="library">
+    <div class="section-head">
+      <h2>الرف كله</h2>
+      <p id="count-line">٥٤ رواية</p>
+    </div>
+    <div class="filters" id="filters" role="tablist" aria-label="التصنيفات"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <p class="empty" id="empty" hidden>مفيش رواية بالاسم ده. جرّب كلمة تانية.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>مكتبة الروايات · أغلفة الكتب من Open Library، والنبذ مكتوبة للموقع.</p>
+  <p class="foot-small">الموقع معاينة للتعريف بالروايات، مش بديل عن نسخة الكتاب الكاملة.</p>
+</footer>
+
+<div class="tilt-hint" id="hint" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
