@@ -390,3 +390,13 @@ button{font-family:inherit}
   border-radius:0 0 0 4px;
 }
 .page-cover img{border-radius:2px;box-shadow:0 22px 34px -18px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.35)}
+
+/* mobile-lite: less GPU work on phones so pages open fast and don't crash */
+@media (max-width:760px){
+  .book3d,.cover,.spine{filter:none!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important;transform-style:flat!important}
+  .hero .bg,.glow,.aurora,.blur{filter:none!important;backdrop-filter:none!important;animation:none!important}
+  .leaf,.page,.book{box-shadow:0 4px 12px rgba(0,0,0,.4)!important;transition-duration:.18s!important}
+  .page{background-image:none!important}
+  *{backdrop-filter:none!important}
+  .card,.book-card{box-shadow:0 4px 14px rgba(0,0,0,.4)!important}
+}
