@@ -278,3 +278,34 @@ button{font-family:inherit}
 .endpaper .orn2{width:8px;height:8px;border:1px solid #a48a5f;transform:rotate(45deg)}
 .endpaper .tt{font-family:var(--serif);font-size:20px;color:#5c4a31}
 .endpaper .aa{font-family:var(--ui);font-size:13px;color:#8a7351}
+
+/* ---- شارات النص ---- */
+.badge.b-full{background:rgba(63,150,110,.9);border-color:rgba(120,230,180,.5);color:#eafff4}
+.badge.b-part{background:rgba(180,120,40,.9);border-color:rgba(255,200,120,.45);color:#fff4e2}
+.badge.b-prev{background:rgba(30,26,40,.78);border-color:rgba(255,255,255,.14);color:#cfc6d6}
+.novel-badges{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.badge-lg{padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;border:1px solid transparent}
+.badge-lg.b-full{background:rgba(63,150,110,.18);border-color:rgba(90,210,160,.45);color:#8ff0c4}
+.badge-lg.b-part{background:rgba(180,120,40,.18);border-color:rgba(255,200,120,.4);color:#ffd79a}
+.badge-lg.b-prev{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--muted)}
+.badge-note{font-size:12px;color:var(--dim)}
+.src-line{margin:14px 0 0;font-family:var(--ui);font-size:12.5px;color:#8a7351}
+.src-line a{color:#7a5a2a;text-decoration:underline}
+
+/* ---- غلاف كلاسيكي للكتب التراثية ---- */
+.classic-cover{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:14px;text-align:center;border-radius:6px;
+  background:radial-gradient(120% 90% at 50% 0%,#3a1f28,#25141c 55%,#160d13 100%);color:#f0d9b5}
+.cc-frame{position:absolute;inset:9px;border:1px solid rgba(240,200,140,.42);border-radius:3px}
+.cc-frame::before{content:"";position:absolute;inset:5px;border:1px solid rgba(240,200,140,.2);border-radius:2px}
+.cc-orn{font-size:15px;color:#d9b070;line-height:1}
+.cc-title{font-family:var(--serif);font-size:clamp(16px,1.5vw,22px);line-height:1.5;color:#f7e6c8;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.cc-line{width:44px;height:1px;background:linear-gradient(90deg,transparent,#c9a268,transparent)}
+.cc-author{font-family:var(--ui);font-size:11.5px;color:#c8a887;letter-spacing:.3px}
+
+/* ---- قياس ترقيم النص ---- */
+.measure{position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none;z-index:-1}
+
+/* ---- شريط التقدم ---- */
+.progress{width:min(46vw,240px);height:3px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8b86a,#f6d59a);transition:width .4s}

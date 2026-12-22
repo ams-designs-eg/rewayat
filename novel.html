@@ -73,9 +73,17 @@
       <button id="r-next" aria-label="الصفحة التالية">‹</button>
     </div>
   </div>
+  <div class="progress" id="progress" hidden><i></i></div>
 </div>
 
 <script src="data.js"></script>
+<script>
+  (function () {
+    var id = new URLSearchParams(location.search).get('n');
+    var nv = (window.NOVELS || []).filter(function (x) { return x.n === id; })[0];
+    if (nv && nv.full) document.write('<script src="texts-' + nv.n + '.js"><\/script>');
+  })();
+</script>
 <script src="app.js"></script>
 <script>
   // تعبئة عنوان القارئ وصورة الغلاف بعد ما app.js يجهز الصفحة
