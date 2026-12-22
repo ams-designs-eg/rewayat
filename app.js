@@ -8,7 +8,7 @@
   var coverUrl = function (novel, size) {
     if (!novel.c) return '';
     if (/^https?:/.test(novel.c)) return novel.c;
-    return 'https://covers.openlibrary.org/b/id/' + novel.c + '-' + (size || 'L') + '.jpg';
+    return novel.c ? ('https://covers.openlibrary.org/b/id/' + novel.c + '-' + (size || 'L') + '.jpg') : '';
   };
   var badgeOf = function (novel) {
     if (novel.full === 'full') return { txt: 'نص كامل', cls: 'b-full' };
