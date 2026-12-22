@@ -101,7 +101,7 @@
 
     var car = document.getElementById('carousel');
     if (car) {
-      var picks = ['kalila', 'azazeel', 'layla', 'dune', 'children-gebelawi', '1984', 'les-miserables', 'tawq', 'gatsby', 'celestial-bodies'];
+      var picks = ['kalila', 'layla', 'star', 'tawq', 'bukhala', 'ghufran', 'hayy'];
       var items = picks.map(byId).filter(Boolean);
       var n = items.length;
       car.innerHTML = items.map(function (x, i) {
@@ -161,6 +161,7 @@
         '<li><span>التصنيف</span><b>' + esc(novel.g) + '</b></li>' +
         (novel.y ? '<li><span>سنة النشر</span><b>' + AR(novel.y) + '</b></li>' : '') +
         '<li><span>الحالة</span><b>' + b0.txt + '</b></li>' +
+        (novel.lic ? '<li><span>الترخيص</span><b>' + esc(novel.lic) + '</b></li>' : '') +
       '</ul>' +
       (novel.full ? '<p class="src-line">المصدر: <a href="' + esc(novel.srcUrl || '#') + '" target="_blank" rel="noopener">' + esc(novel.src || 'ويكي مصدر') + '</a></p>' : '') +
       '</div>');
@@ -229,7 +230,7 @@
       inner.style.height = 'auto';
       inner.innerHTML = '';
       var cs = window.getComputedStyle(m);
-      var maxH = m.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0) - 34;
+      var maxH = m.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0) - 74;
       var html = [];
       while (cursor.b < blocks.length) {
         var blk = blocks[cursor.b];
@@ -290,10 +291,19 @@
     var inside = '<div class="page-inner endpaper"><div class="orn2"></div><div class="tt">' +
       esc(novel.t) + '</div><div class="orn"></div><div class="aa">' + esc(novel.a) + '</div></div>';
 
+    function estTotal() {
+      if (!isFull || !charsTotal || !charsDone || built <= 2) return 0;
+      var avg = charsDone / Math.max(1, built - 2);
+      return Math.max(built, Math.ceil(charsTotal / Math.max(1, avg)) + 2);
+    }
+
     function pct() {
       if (!isFull || !charsTotal) return '';
-      var p = Math.min(100, Math.round((charsDone / charsTotal) * 100));
-      return AR(p) + '٪';
+      var tot = estTotal();
+      var done = single ? k + 1 : 2 * k + 1;
+      var p = tot ? Math.round((done / tot) * 100) : Math.round((charsDone / charsTotal) * 100);
+      if (p === 0 && done > 1) p = 1;
+      return AR(Math.min(99, p)) + '٪';
     }
 
     function paint() {
